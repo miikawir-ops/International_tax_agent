@@ -1,27 +1,5 @@
 [
   {
-    "id": "9c8b8ebb352d",
-    "title": "India revises tax treaty documentation rules",
-    "summary": "India revises tax treaty documentation rules kpmg.com",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSm1BZnpSd2hSaUFPZ21TVERVTG5LY2xMbC0xT3ZZRWdWZmxCMjlUSDVSZTlhT3dLZUkxVGxPVDRhaEcyUUR0NkRNa2JtYWJUbzBZOXhudlFQSWEyZzRSczY0d2RYX2lwLVh1Q0x0WHhTblBILWpxa3dOeWZaMHhJOHg3c0lBMkVNOEVkOGpFZFNkMWFqWlp4THN1bHhMMk82Znc?oc=5",
-    "source": "kpmg.com",
-    "pub": "Fri, 11 Dec 2026 21:06:58 GMT",
-    "open": true,
-    "countries": [
-      "India"
-    ],
-    "is_treaty": false,
-    "is_finnish": false,
-    "lens": "Country guidance",
-    "region": "APAC",
-    "country_focus": "India",
-    "importance": 2,
-    "ai_summary": "India has updated its domestic documentation requirements for claiming tax treaty benefits, affecting cross-border withholding and residency proof procedures. Taxpayers must comply with these revised administrative thresholds to secure reduced treaty rates.",
-    "freshness": "1d ago",
-    "accessible": true,
-    "archive_date": "2026-12-13"
-  },
-  {
     "id": "2a6f0b95a154",
     "title": "Vietnam and Greece agree to resume negotiations on a double taxation avoidance agreement.",
     "summary": "Vietnam and Greece agree to resume negotiations on a double taxation avoidance agreement. Vietnam.vn",
@@ -36,10 +14,10 @@
     "region": "Global",
     "country_focus": "Vietnam",
     "importance": 3,
-    "ai_summary": "Vietnam and Greece have formally agreed to resume bilateral negotiations aimed at establishing a double taxation avoidance agreement. The prospective treaty will facilitate bilateral trade and investment flows by mitigating dual taxation risks.",
+    "ai_summary": "Vietnam and Greece have formally agreed to resume bilateral negotiations aimed at concluding a comprehensive double taxation avoidance agreement. The treaty is expected to facilitate cross-border trade and investment by mitigating double taxation risks between the two jurisdictions.",
     "freshness": "1d ago",
     "accessible": true,
-    "archive_date": "2026-12-13"
+    "archive_date": "2026-12-14"
   },
   {
     "id": "16a2c76eaae9",
@@ -57,11 +35,31 @@
     "lens": "Digital economy taxation",
     "region": "Global",
     "country_focus": "Brazil",
-    "importance": 3,
-    "ai_summary": "The Information Technology Industry Council (ITI) criticized Brazil's proposed Digital Services Tax, arguing it introduces trade friction and harms innovation. Industry stakeholders contend that unilateral DST measures complicate compliance for multinational enterprises.",
+    "importance": 4,
+    "ai_summary": "The Information Technology Industry Council (ITI) issued a critical evaluation arguing that Brazil's proposed Digital Services Tax stifles local innovation and foreign investment. Industry stakeholders contend that unilateral DST measures undermine ongoing international consensus-building efforts at the OECD.",
     "freshness": "1d ago",
     "accessible": true,
-    "archive_date": "2026-12-13"
+    "archive_date": "2026-12-14"
+  },
+  {
+    "id": "be38070103eb",
+    "title": "Digital tax transformation: A management priority beyond compliance - BusinessWorld",
+    "summary": "Digital tax transformation: A management priority beyond compliance BusinessWorld",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdnU5bmx2OGNaaFZUelZIRUpTTjl2RmNaQjN3N3d1S3lDQVd1YWk5RGM3T3RGVFM0T0xSekNqSHYxbnY1Z0RMQUoyMXZZUXdZbFhxT01NWVRSSVdac0xFS1plbWtTTmhrdmhYVDZBQmxWU2NPMDhRcWJ1VVN1NUVtdWQzWlM1Nlh3MTl6dGprZ0U0ODBlUkFRQlJEMWtjbTdyakwyMHlkdjlMV0xOZVFPbnRRZ3pxU1ZTUHc?oc=5",
+    "source": "BusinessWorld",
+    "pub": "Sun, 13 Dec 2026 13:20:07 GMT",
+    "open": true,
+    "countries": [],
+    "is_treaty": false,
+    "is_finnish": false,
+    "lens": "General international tax",
+    "region": "Global",
+    "country_focus": "Global",
+    "importance": 1,
+    "ai_summary": "This general commentary highlights the strategic imperative for multinational enterprises to treat digital tax transformation as a core management priority rather than a mere compliance exercise. It addresses operational adaptations required under evolving global tax frameworks.",
+    "freshness": "8h ago",
+    "accessible": true,
+    "archive_date": "2026-12-14"
   },
   {
     "id": "a46e0ebb9b1d",
@@ -80,30 +78,10 @@
     "region": "Global",
     "country_focus": "Brazil",
     "importance": 4,
-    "ai_summary": "Brazil has advanced legislative measures to approve a 5% digital services tax targeting major multinational technology corporations. This unilateral move aligns with a growing global trend of implementing DSTs amidst stalled OECD multilateral consensus efforts.",
+    "ai_summary": "Brazil has approved a 5% digital services tax targeting major technology corporations operating within its jurisdiction. This legislative development adds to the global proliferation of unilateral digital taxes amidst negotiations for multilateral solutions.",
     "freshness": "1d ago",
     "accessible": true,
-    "archive_date": "2026-12-13"
-  },
-  {
-    "id": "be38070103eb",
-    "title": "Digital tax transformation: A management priority beyond compliance - BusinessWorld",
-    "summary": "Digital tax transformation: A management priority beyond compliance BusinessWorld",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNdnU5bmx2OGNaaFZUelZIRUpTTjl2RmNaQjN3N3d1S3lDQVd1YWk5RGM3T3RGVFM0T0xSekNqSHYxbnY1Z0RMQUoyMXZZUXdZbFhxT01NWVRSSVdac0xFS1plbWtTTmhrdmhYVDZBQmxWU2NPMDhRcWJ1VVN1NUVtdWQzWlM1Nlh3MTl6dGprZ0U0ODBlUkFRQlJEMWtjbTdyakwyMHlkdjlMV0xOZVFPbnRRZ3pxU1ZTUHc?oc=5",
-    "source": "BusinessWorld",
-    "pub": "Sun, 13 Dec 2026 13:20:07 GMT",
-    "open": true,
-    "countries": [],
-    "is_treaty": false,
-    "is_finnish": false,
-    "lens": "General international tax",
-    "region": "Global",
-    "country_focus": "Global",
-    "importance": 1,
-    "ai_summary": "Corporate management is increasingly prioritizing digital tax transformation as a strategic imperative rather than a mere compliance exercise. Enhanced data analytics and automated reporting systems are required to navigate complex global tax frameworks.",
-    "freshness": "6h ago",
-    "accessible": true,
-    "archive_date": "2026-12-13"
+    "archive_date": "2026-12-14"
   },
   {
     "id": "8ec9dd8f07c2",
@@ -116,14 +94,14 @@
     "countries": [],
     "is_treaty": false,
     "is_finnish": false,
-    "lens": "Country guidance",
+    "lens": "Digital economy taxation",
     "region": "APAC",
     "country_focus": "Philippines",
     "importance": 2,
-    "ai_summary": "Philippine businesses are pivoting from basic compliance to strategic management in response to evolving digital taxation frameworks. Enterprises must integrate digital tax solutions to manage expanded VAT obligations on digital service providers.",
-    "freshness": "6h ago",
+    "ai_summary": "Philippine businesses are advised to transition their approach to digital taxation from a basic compliance obligation to active strategic management. The shift reflects tightening regulatory scrutiny on digital transactions and cross-border e-commerce within the region.",
+    "freshness": "8h ago",
     "accessible": true,
-    "archive_date": "2026-12-13"
+    "archive_date": "2026-12-14"
   },
   {
     "id": "050632232176",
@@ -142,10 +120,10 @@
     "region": "Global",
     "country_focus": "United Arab Emirates",
     "importance": 3,
-    "ai_summary": "The United Arab Emirates has officially joined the OECD Forum on Tax Administration, signaling its deeper integration into global tax standard-setting. This membership enhances cooperation on tax transparency, administrative efficiency, and international tax compliance.",
-    "freshness": "7h ago",
+    "ai_summary": "The United Arab Emirates officially joined the OECD Forum on Tax Administration, aligning its national tax administration with global standards. This membership underscores the UAE's ongoing commitment to international tax transparency and cooperative tax governance.",
+    "freshness": "9h ago",
     "accessible": true,
-    "archive_date": "2026-12-13"
+    "archive_date": "2026-12-14"
   },
   {
     "id": "cd3417dcf9ef",
@@ -164,8 +142,30 @@
     "region": "EU",
     "country_focus": "Germany",
     "importance": 4,
-    "ai_summary": "The European Commission has approved a €2.1 billion joint state aid scheme notified by Germany, Luxembourg, and Austria to support synthetic aviation fuel production. The funding mechanism was cleared under EU state aid rules designed to foster environmental objectives without undue market distortion.",
-    "freshness": "5h ago",
+    "ai_summary": "The European Commission formally approved a €2.1 billion joint state aid scheme notified by Germany, Luxembourg, and Austria to support the production of synthetic aviation fuel. The multinational funding mechanism was cleared under EU state aid rules designed to foster environmental objectives without distorting the internal market.",
+    "freshness": "7h ago",
+    "accessible": true,
+    "archive_date": "2026-12-14"
+  },
+  {
+    "id": "9c8b8ebb352d",
+    "title": "India revises tax treaty documentation rules",
+    "summary": "India revises tax treaty documentation rules kpmg.com",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNSm1BZnpSd2hSaUFPZ21TVERVTG5LY2xMbC0xT3ZZRWdWZmxCMjlUSDVSZTlhT3dLZUkxVGxPVDRhaEcyUUR0NkRNa2JtYWJUbzBZOXhudlFQSWEyZzRSczY0d2RYX2lwLVh1Q0x0WHhTblBILWpxa3dOeWZaMHhJOHg3c0lBMkVNOEVkOGpFZFNkMWFqWlp4THN1bHhMMk82Znc?oc=5",
+    "source": "kpmg.com",
+    "pub": "Fri, 11 Dec 2026 21:06:58 GMT",
+    "open": true,
+    "countries": [
+      "India"
+    ],
+    "is_treaty": false,
+    "is_finnish": false,
+    "lens": "Country guidance",
+    "region": "APAC",
+    "country_focus": "India",
+    "importance": 2,
+    "ai_summary": "India has updated its domestic documentation requirements for claiming tax treaty benefits, affecting cross-border withholding and residency proof procedures. Taxpayers must comply with these revised administrative thresholds to secure reduced treaty rates.",
+    "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-13"
   },
