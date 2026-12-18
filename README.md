@@ -1,7 +1,8 @@
 International Tax Special Agent
 Daily international taxation intelligence — Pillar Two, CJEU decisions, tax treaties,
-EU directives and digital taxation. Powered by Gemini 2.5 Flash, published via GitHub Pages.
+EU directives and digital taxation. Powered by Gemini (gemini-3.5-flash-lite by default; override with the GEMINI_MODEL environment variable), published via GitHub Pages.
 Live report: https://miikawir-ops.github.io/International_tax_agent/int_tax_report.html
+Run stats: https://miikawir-ops.github.io/International_tax_agent/run_stats.json — Gemini vs. fallback item counts, retries and 503 errors for the latest run (failed Gemini calls are retried with backoff)
 Colleague agents:
 
 TP Special Agent
