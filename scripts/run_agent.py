@@ -24,8 +24,10 @@ log = logging.getLogger("int-tax-agent")
 GEMINI_API_KEY  = os.environ.get("GEMINI_API_KEY", "")
 # Override with the GEMINI_MODEL environment variable.
 GEMINI_MODEL    = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
-GEMINI_MAX_ATTEMPTS = 3      # per call: 1 try + 2 retries
-GEMINI_RETRY_BASE_S = 15     # waits 15 s, then 45 s
+GEMINI_API_WAITS_S  = (30, 90, 180)  # 429/5xx: up to 4 attempts per call
+GEMINI_JSON_WAITS_S = (15, 45)       # bad or empty JSON: up to 3 attempts per call
+GEMINI_RETRY_BUDGET_S = 1200         # total retry wait per run; the job times out at 30 min
+CLASSIFY_BATCH_SIZE = 5              # small batches: one failed call costs few items
 LOOKBACK_HOURS  = 48
 ARCHIVE_DAYS    = 7
 MAX_ITEMS       = 40
@@ -391,7 +393,9 @@ Items:
  
 # Counts for run_stats.json; read by the dev-hub watchdog.
 RUN_STATS = {"items_total": 0, "items_gemini": 0, "items_fallback": 0,
-             "items_discarded": 0, "signal_ok": None, "signal_source": None}
+             "items_discarded": 0, "signal_ok": None, "signal_source": None,
+             "retries_total": 0, "errors_503": 0}
+RETRY_WAIT_USED_S = [0]
 
 CLASSIFY_SCHEMA = {
     "type": "OBJECT",
@@ -413,16 +417,23 @@ CLASSIFY_SCHEMA = {
     "required": ["items"],
 }
 
-def _retryable(e):
-    """429, any 5xx, and unusable output (bad or empty JSON) are retried."""
-    if isinstance(e, (json.JSONDecodeError, ValueError)):
-        return True
-    code = getattr(e, "code", None) if isinstance(e, genai_errors.APIError) else None
-    return code == 429 or (isinstance(code, int) and 500 <= code < 600)
+def _api_code(e):
+    return getattr(e, "code", None) if isinstance(e, genai_errors.APIError) else None
+
+def _retry_waits(e):
+    """Wait schedule for a retryable error, or None if it is not retried."""
+    if isinstance(e, ValueError):  # includes json.JSONDecodeError
+        return GEMINI_JSON_WAITS_S
+    code = _api_code(e)
+    if code == 429 or (isinstance(code, int) and 500 <= code < 600):
+        return GEMINI_API_WAITS_S
+    return None
 
 def gemini_json(client, prompt, schema, what):
-    """Structured-output call with exponential backoff. Raises after the last attempt."""
-    for attempt in range(1, GEMINI_MAX_ATTEMPTS + 1):
+    """Structured-output call with backoff. Raises after the last attempt."""
+    attempt = 0
+    while True:
+        attempt += 1
         try:
             resp = client.models.generate_content(
                 model=GEMINI_MODEL, contents=prompt,
@@ -432,12 +443,20 @@ def gemini_json(client, prompt, schema, what):
                 raise ValueError("empty response")
             return json.loads(resp.text)
         except Exception as e:
-            if attempt < GEMINI_MAX_ATTEMPTS and _retryable(e):
-                wait = GEMINI_RETRY_BASE_S * 3 ** (attempt - 1)
-                log.info(f"{what}: attempt {attempt} failed ({str(e)[:120]}); retrying in {wait}s")
-                time.sleep(wait)
-                continue
-            raise
+            if _api_code(e) == 503:
+                RUN_STATS["errors_503"] += 1
+            waits = _retry_waits(e)
+            if waits is None or attempt > len(waits):
+                raise
+            wait = waits[attempt - 1]
+            if RETRY_WAIT_USED_S[0] + wait > GEMINI_RETRY_BUDGET_S:
+                log.error(f"{what}: attempt {attempt} failed; retry budget of "
+                          f"{GEMINI_RETRY_BUDGET_S}s per run used up, not retrying")
+                raise
+            RETRY_WAIT_USED_S[0] += wait
+            RUN_STATS["retries_total"] += 1
+            log.info(f"{what}: attempt {attempt} failed ({str(e)[:120]}); retrying in {wait}s")
+            time.sleep(wait)
 
 def _fallback_item(item):
     item["lens"]       = "General international tax"
@@ -454,15 +473,15 @@ def classify_with_gemini(items):
     client   = genai.Client(api_key=GEMINI_API_KEY)
     enriched = []
     RUN_STATS["items_total"] += len(items)
-    for i in range(0, len(items), 15):
-        batch = items[i: i + 15]
+    for i in range(0, len(items), CLASSIFY_BATCH_SIZE):
+        batch = items[i: i + CLASSIFY_BATCH_SIZE]
         batch_input = [{"id": it["id"], "title": it["title"], "summary": it["summary"]}
                        for it in batch]
         prompt = CLASSIFY_PROMPT.format(
             lenses=", ".join(LENSES),
             items_json=json.dumps(batch_input, ensure_ascii=False, indent=2),
         )
-        what = f"Classify batch {i//15 + 1}"
+        what = f"Classify batch {i // CLASSIFY_BATCH_SIZE + 1}"
         log.info(f"{what} ({len(batch)} items, model {GEMINI_MODEL})...")
         try:
             data = gemini_json(client, prompt, CLASSIFY_SCHEMA, what)
