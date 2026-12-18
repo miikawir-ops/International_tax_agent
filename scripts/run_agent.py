@@ -13,7 +13,7 @@ from pathlib import Path
 import feedparser, requests, pytz
 from bs4 import BeautifulSoup
 from dateutil import parser as dateparser
-import google.generativeai as genai
+from google import genai
 from jinja2 import Environment, FileSystemLoader
  
 HELSINKI = pytz.timezone("Europe/Helsinki")
@@ -21,6 +21,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("int-tax-agent")
  
 GEMINI_API_KEY  = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODEL    = "gemini-2.5-flash"
 LOOKBACK_HOURS  = 48
 ARCHIVE_DAYS    = 7
 MAX_ITEMS       = 40
@@ -386,8 +387,7 @@ Items:
 def classify_with_gemini(items):
     if not GEMINI_API_KEY:
         log.error("GEMINI_API_KEY not set"); sys.exit(1)
-    genai.configure(api_key=GEMINI_API_KEY)
-    model    = genai.GenerativeModel("gemini-2.5-flash")
+    client   = genai.Client(api_key=GEMINI_API_KEY)
     enriched = []
     for i in range(0, len(items), 15):
         batch = items[i:i+15]
@@ -400,7 +400,7 @@ def classify_with_gemini(items):
             raw = None
             for attempt in range(3):
                 try:
-                    raw = model.generate_content(prompt).text.strip()
+                    raw = client.models.generate_content(model=GEMINI_MODEL, contents=prompt).text.strip()
                     break
                 except Exception as e:
                     if "429" in str(e) and attempt < 2:
@@ -454,14 +454,14 @@ def get_signal_of_day(items):
                 "body":"All monitored sources are quiet. The Paris desk will update tomorrow.",
                 "lens":"General international tax","urgency":"low","country_focus":"Global"}
     try:
-        genai.configure(api_key=GEMINI_API_KEY)
-        model = genai.GenerativeModel("gemini-2.5-flash")
+        client = genai.Client(api_key=GEMINI_API_KEY)
         top   = sorted(items, key=lambda x: -x.get("importance",0))[:10]
         payload = [{"title":it["title"],"source":it["source"],
                     "lens":it.get("lens",""),"importance":it.get("importance",2)}
                    for it in top]
-        raw = model.generate_content(
-            SIGNAL_PROMPT.format(lenses=", ".join(LENSES),
+        raw = client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=SIGNAL_PROMPT.format(lenses=", ".join(LENSES),
                                  items_json=json.dumps(payload, ensure_ascii=False, indent=2))
         ).text.strip()
         if raw.startswith("```"):
