@@ -1,6 +1,6 @@
 """
 International Tax Special Agent — run_agent.py
-Fetches international taxation news, classifies with Gemini 2.5 Flash,
+Fetches international taxation news, classifies with Gemini (GEMINI_MODEL),
 maintains 7-day archive, generates Signal of the Day, tracks countries
 and treaties, renders int_tax_report.html for GitHub Pages.
 """
@@ -14,6 +14,7 @@ import feedparser, requests, pytz
 from bs4 import BeautifulSoup
 from dateutil import parser as dateparser
 from google import genai
+from google.genai import errors as genai_errors, types as genai_types
 from jinja2 import Environment, FileSystemLoader
  
 HELSINKI = pytz.timezone("Europe/Helsinki")
@@ -21,7 +22,10 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 log = logging.getLogger("int-tax-agent")
  
 GEMINI_API_KEY  = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODEL    = "gemini-2.5-flash"
+# Override with the GEMINI_MODEL environment variable.
+GEMINI_MODEL    = os.environ.get("GEMINI_MODEL") or "gemini-3.5-flash-lite"
+GEMINI_MAX_ATTEMPTS = 3      # per call: 1 try + 2 retries
+GEMINI_RETRY_BASE_S = 15     # waits 15 s, then 45 s
 LOOKBACK_HOURS  = 48
 ARCHIVE_DAYS    = 7
 MAX_ITEMS       = 40
@@ -29,6 +33,7 @@ REQUEST_TIMEOUT = 15
  
 REPO_ROOT    = Path(__file__).parent.parent
 ARCHIVE_FILE = REPO_ROOT / "archive.json"
+RUN_STATS_FILE = REPO_ROOT / "run_stats.json"
  
 # ── Publisher map ─────────────────────────────────────────────────────────────
 PUBLISHER_MAP = {
@@ -384,58 +389,118 @@ Return ONLY valid JSON:
 Items:
 {items_json}"""
  
+# Counts for run_stats.json; read by the dev-hub watchdog.
+RUN_STATS = {"items_total": 0, "items_gemini": 0, "items_fallback": 0,
+             "items_discarded": 0, "signal_ok": None, "signal_source": None}
+
+CLASSIFY_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "items": {"type": "ARRAY", "items": {
+            "type": "OBJECT",
+            "properties": {
+            "id": {"type": "STRING"},
+            "lens": {"type": "STRING", "enum": LENSES},
+            "region": {"type": "STRING", "enum": ["Global", "EU", "US", "APAC", "Nordic", "Other"]},
+            "country_focus": {"type": "STRING"},
+            "importance": {"type": "INTEGER"},
+            "ai_summary": {"type": "STRING"},
+            "discard": {"type": "BOOLEAN"},
+            },
+            "required": ["id", "lens", "region", "country_focus", "importance", "ai_summary", "discard"],
+        }},
+    },
+    "required": ["items"],
+}
+
+def _retryable(e):
+    """429, any 5xx, and unusable output (bad or empty JSON) are retried."""
+    if isinstance(e, (json.JSONDecodeError, ValueError)):
+        return True
+    code = getattr(e, "code", None) if isinstance(e, genai_errors.APIError) else None
+    return code == 429 or (isinstance(code, int) and 500 <= code < 600)
+
+def gemini_json(client, prompt, schema, what):
+    """Structured-output call with exponential backoff. Raises after the last attempt."""
+    for attempt in range(1, GEMINI_MAX_ATTEMPTS + 1):
+        try:
+            resp = client.models.generate_content(
+                model=GEMINI_MODEL, contents=prompt,
+                config=genai_types.GenerateContentConfig(
+                    response_mime_type="application/json", response_schema=schema))
+            if not resp.text:
+                raise ValueError("empty response")
+            return json.loads(resp.text)
+        except Exception as e:
+            if attempt < GEMINI_MAX_ATTEMPTS and _retryable(e):
+                wait = GEMINI_RETRY_BASE_S * 3 ** (attempt - 1)
+                log.info(f"{what}: attempt {attempt} failed ({str(e)[:120]}); retrying in {wait}s")
+                time.sleep(wait)
+                continue
+            raise
+
+def _fallback_item(item):
+    item["lens"]       = "General international tax"
+    item["region"]     = "Global"
+    item["country_focus"] = "Global"
+    item["importance"] = 2
+    item["ai_summary"] = item["summary"][:300] or item["title"]
+    item["freshness"]  = hours_ago(item.get("pub", ""))
+
 def classify_with_gemini(items):
     if not GEMINI_API_KEY:
-        log.error("GEMINI_API_KEY not set"); sys.exit(1)
+        log.error("GEMINI_API_KEY not set")
+        sys.exit(1)
     client   = genai.Client(api_key=GEMINI_API_KEY)
     enriched = []
+    RUN_STATS["items_total"] += len(items)
     for i in range(0, len(items), 15):
-        batch = items[i:i+15]
-        batch_input = [{"id":it["id"],"title":it["title"],"summary":it["summary"]} for it in batch]
+        batch = items[i: i + 15]
+        batch_input = [{"id": it["id"], "title": it["title"], "summary": it["summary"]}
+                       for it in batch]
         prompt = CLASSIFY_PROMPT.format(
             lenses=", ".join(LENSES),
-            items_json=json.dumps(batch_input, ensure_ascii=False, indent=2))
+            items_json=json.dumps(batch_input, ensure_ascii=False, indent=2),
+        )
+        what = f"Classify batch {i//15 + 1}"
+        log.info(f"{what} ({len(batch)} items, model {GEMINI_MODEL})...")
         try:
-            log.info(f"Classifying batch {i//15+1} ({len(batch)} items)...")
-            raw = None
-            for attempt in range(3):
-                try:
-                    raw = client.models.generate_content(model=GEMINI_MODEL, contents=prompt).text.strip()
-                    break
-                except Exception as e:
-                    if "429" in str(e) and attempt < 2:
-                        wait = 35*(attempt+1)
-                        log.warning(f"Quota hit, retrying in {wait}s...")
-                        time.sleep(wait)
-                    else: raise
-            if raw is None: raise Exception("All retries failed")
-            if raw.startswith("```"):
-                raw = raw.split("```")[1]
-                if raw.startswith("json"): raw = raw[4:]
-            classified = {it["id"]:it for it in json.loads(raw).get("items",[])}
-            for item in batch:
-                meta = classified.get(item["id"],{})
-                if meta.get("discard"): continue
-                item["lens"]          = meta.get("lens","General international tax")
-                item["region"]        = meta.get("region","Global")
-                item["country_focus"] = meta.get("country_focus","Global")
-                item["importance"]    = int(meta.get("importance",2))
-                item["ai_summary"]    = meta.get("ai_summary",item["summary"][:300])
-                item["freshness"]     = hours_ago(item.get("pub",""))
-                enriched.append(item)
-            time.sleep(1.5)
+            data = gemini_json(client, prompt, CLASSIFY_SCHEMA, what)
         except Exception as e:
-            log.warning(f"Gemini batch failed: {e}")
+            log.error(f"GEMINI FALLBACK: {what} failed after retries; {len(batch)} items "
+                      f"published unclassified. Cause: {str(e)[:200]}")
             for item in batch:
-                item["lens"]          = "General international tax"
-                item["region"]        = "Global"
-                item["country_focus"] = "Global"
-                item["importance"]    = 2
-                item["ai_summary"]    = item["summary"][:300] or item["title"]
-                item["freshness"]     = hours_ago(item.get("pub",""))
+                _fallback_item(item)
                 enriched.append(item)
+            RUN_STATS["items_fallback"] += len(batch)
+            continue
+        classified = {it["id"]: it for it in data.get("items", [])}
+        missing = 0
+        for item in batch:
+            meta = classified.get(item["id"])
+            if meta is None:
+                missing += 1
+                _fallback_item(item)
+                enriched.append(item)
+                continue
+            RUN_STATS["items_gemini"] += 1
+            if meta.get("discard"):
+                RUN_STATS["items_discarded"] += 1
+                continue
+            item["lens"]       = meta.get("lens", "General international tax")
+            item["region"]     = meta.get("region", "Global")
+            item["country_focus"] = meta.get("country_focus", "Global")
+            item["importance"] = int(meta.get("importance", 2))
+            item["ai_summary"] = meta.get("ai_summary", item["summary"][:300])
+            item["freshness"]  = hours_ago(item.get("pub", ""))
+            enriched.append(item)
+        if missing:
+            log.error(f"GEMINI FALLBACK: {what}: {missing} items missing from the response; "
+                      f"published unclassified.")
+            RUN_STATS["items_fallback"] += missing
+        time.sleep(1.5)
     return enriched
- 
+
 # ── Signal of the Day ─────────────────────────────────────────────────────────
 SIGNAL_PROMPT = """You are a senior international tax partner at a global law firm in Paris.
  
@@ -448,32 +513,52 @@ Return ONLY valid JSON:
 Today's items:
 {items_json}"""
  
+SIGNAL_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "headline": {"type": "STRING"},
+        "body": {"type": "STRING"},
+        "lens": {"type": "STRING", "enum": LENSES},
+        "urgency": {"type": "STRING", "enum": ["high", "medium", "low"]},
+        "country_focus": {"type": "STRING"},
+    },
+    "required": ["headline", "body", "lens", "urgency", "country_focus"],
+}
+
 def get_signal_of_day(items):
     if not items:
+        RUN_STATS["signal_ok"], RUN_STATS["signal_source"] = True, "no_items"
         return {"headline":"Scanning international tax developments — no major signals today",
                 "body":"All monitored sources are quiet. The Paris desk will update tomorrow.",
                 "lens":"General international tax","urgency":"low","country_focus":"Global"}
     try:
         client = genai.Client(api_key=GEMINI_API_KEY)
-        top   = sorted(items, key=lambda x: -x.get("importance",0))[:10]
-        payload = [{"title":it["title"],"source":it["source"],
-                    "lens":it.get("lens",""),"importance":it.get("importance",2)}
+        top   = sorted(items, key=lambda x: -x.get("importance", 0))[:10]
+        payload = [{"title": it["title"], "source": it["source"],
+                    "lens": it.get("lens",""), "importance": it.get("importance",2)}
                    for it in top]
-        raw = client.models.generate_content(
-            model=GEMINI_MODEL,
-            contents=SIGNAL_PROMPT.format(lenses=", ".join(LENSES),
-                                 items_json=json.dumps(payload, ensure_ascii=False, indent=2))
-        ).text.strip()
-        if raw.startswith("```"):
-            raw = raw.split("```")[1]
-            if raw.startswith("json"): raw = raw[4:]
-        return json.loads(raw)
+        signal = gemini_json(
+            client,
+            SIGNAL_PROMPT.format(lenses=", ".join(LENSES),
+                                 items_json=json.dumps(payload, ensure_ascii=False, indent=2)),
+            SIGNAL_SCHEMA, "Signal of the Day")
+        RUN_STATS["signal_ok"], RUN_STATS["signal_source"] = True, "gemini"
+        return signal
     except Exception as e:
-        log.warning(f"Signal of the Day failed: {e}")
+        log.error(f"GEMINI FALLBACK: Signal of the Day failed after retries; canned text "
+                  f"published. Cause: {str(e)[:200]}")
+        RUN_STATS["signal_ok"], RUN_STATS["signal_source"] = False, "fallback"
         return {"headline":"International tax intelligence gathered — see items below",
                 "body":"Signal analysis unavailable. All items are classified below.",
                 "lens":"General international tax","urgency":"low","country_focus":"Global"}
- 
+
+def write_run_stats():
+    stats = {"timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+             "model": GEMINI_MODEL, **RUN_STATS}
+    RUN_STATS_FILE.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
+    level = log.error if stats["items_fallback"] or stats["signal_ok"] is False else log.info
+    level(f"Run stats: {json.dumps(stats)}")
+
 # ── Archive ───────────────────────────────────────────────────────────────────
 def load_archive():
     if ARCHIVE_FILE.exists():
@@ -581,6 +666,7 @@ def main():
     out  = REPO_ROOT/"int_tax_report.html"
     out.write_text(html, encoding="utf-8")
     log.info(f"Report written: {len(html):,} bytes")
+    write_run_stats()
  
 if __name__ == "__main__":
     main()

@@ -37,6 +37,6 @@ jobs:
           git config user.name "IntTax-Agent-Bot"
           git config user.email "int-tax-agent@noreply.github.com"
           echo "$(date -u '+%Y-%m-%d %H:%M UTC')" > last_run.txt
-          git add int_tax_report.html archive.json last_run.txt
+          git add int_tax_report.html archive.json last_run.txt run_stats.json
           git diff --cached --quiet || git commit -m "Int Tax report $(date -u '+%Y-%m-%d %H:%M UTC')"
           git push
