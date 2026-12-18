@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-18T10:19:19+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "items_total": 21,
+  "items_gemini": 21,
+  "items_fallback": 0,
+  "items_discarded": 1,
+  "signal_ok": false,
+  "signal_source": "fallback"
+}
