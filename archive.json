@@ -13,10 +13,10 @@
     "is_treaty": false,
     "is_finnish": false,
     "lens": "Pillar Two / GloBE",
-    "region": "Global",
+    "region": "APAC",
     "country_focus": "United Arab Emirates",
     "importance": 4,
-    "ai_summary": "The United Arab Emirates has updated its 15 percent global minimum tax regulations to align with the OECD Pillar Two framework for multinational enterprises. These legislative updates establish clear compliance obligations for large corporate groups operating within the jurisdiction.",
+    "ai_summary": "The United Arab Emirates has officially updated its 15 percent global minimum tax framework to align with OECD Pillar Two GloBE rules for multinational enterprises. These legislative adjustments aim to ensure large multinational groups operating within the jurisdiction are subject to the appropriate effective tax rate.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -36,7 +36,7 @@
     "region": "EU",
     "country_focus": "Global",
     "importance": 3,
-    "ai_summary": "The EU is evaluating a potential recast of Directive on Administrative Cooperation (DAC) transparency rules in the post-Pillar Two landscape. This initiative aims to streamline reporting obligations and eliminate administrative redundancies for multinational groups.",
+    "ai_summary": "Legal experts analyze the intersection of EU tax transparency frameworks and the implementation of Pillar Two through potential EU Directive Administrative Cooperation (DAC) recasts. The commentary evaluates how reporting obligations under DAC provisions interact with global minimum tax compliance.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -58,8 +58,8 @@
     "region": "EU",
     "country_focus": "Netherlands",
     "importance": 2,
-    "ai_summary": "Netherlands tax dispute resolution procedures involve structured timelines and substantial costs for cross-border corporate taxpayers. Finance teams must navigate mutual agreement procedures and domestic litigation pathways to resolve international double taxation.",
-    "freshness": "9h ago",
+    "ai_summary": "A practical compliance guide details the expected costs and timelines for resolving double taxation disputes through Mutual Agreement Procedures (MAP) in the Netherlands. Finance teams are provided with a strategic playbook to navigate cross-border tax friction and Dutch tax authority proceedings.",
+    "freshness": "11h ago",
     "accessible": true,
     "archive_date": "2026-12-24"
   },
@@ -78,7 +78,7 @@
     "region": "Global",
     "country_focus": "Chile",
     "importance": 4,
-    "ai_summary": "A bilateral double taxation treaty involving Chile has officially entered into force, updating withholding tax rates and permanent establishment definitions. This convention provides enhanced legal certainty and reduced tax barriers for cross-border investments.",
+    "ai_summary": "A bilateral double taxation treaty involving Chile has officially entered into force, establishing new withholding tax caps and permanent establishment thresholds for cross-border investments. This convention modifies existing tax treaty networks to promote bilateral trade and eliminate double taxation.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -95,10 +95,10 @@
     "is_treaty": false,
     "is_finnish": false,
     "lens": "Tax treaties & conventions",
-    "region": "Global",
+    "region": "APAC",
     "country_focus": "Kenya",
     "importance": 3,
-    "ai_summary": "Kenya has initiated public consultations regarding the ratification of a proposed double taxation treaty with Morocco. The prospective agreement seeks to stimulate bilateral trade and reinforce anti-abuse standards between the two African jurisdictions.",
+    "ai_summary": "The Kenyan government has initiated public stakeholder consultations regarding a proposed bilateral tax treaty with Morocco. The prospective convention is designed to allocate taxing rights between the two African jurisdictions and mitigate barriers to cross-border investment.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -117,8 +117,8 @@
     "lens": "Tax treaties & conventions",
     "region": "Other",
     "country_focus": "San Marino",
-    "importance": 2,
-    "ai_summary": "Cross-border workers facing double taxation issues in San Marino and surrounding jurisdictions are pressing for urgent bilateral treaty updates through advocacy group A.F.I.S. The ongoing resolution delays continue to impact retired cross-border personnel awaiting definitive tax relief mechanisms.",
+    "importance": 3,
+    "ai_summary": "Cross-border workers and retirees continue to face prolonged double taxation issues involving San Marino and neighboring jurisdictions. Association A.F.I.S. is pressing authorities for immediate bilateral treaty resolutions to eliminate persistent withholding and pension tax conflicts.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -138,7 +138,7 @@
     "region": "Other",
     "country_focus": "United Kingdom",
     "importance": 2,
-    "ai_summary": "HMRC is transitioning 3.5 million taxpayers to digital tax code notices beginning in February 2027. This administrative shift aims to modernize domestic compliance processes within the UK tax framework.",
+    "ai_summary": "HMRC announced plans to transition 3.5 million taxpayers to digital tax code notices starting in February 2027. This administrative modernization aims to streamline compliance and communication for individual taxpayers within the UK tax system.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -155,11 +155,11 @@
     "is_treaty": false,
     "is_finnish": false,
     "lens": "Digital economy taxation",
-    "region": "Global",
+    "region": "Other",
     "country_focus": "Nigeria",
     "importance": 3,
-    "ai_summary": "New digital tax measures and e-invoicing penalties are taking effect, creating immediate compliance pressures for businesses operating in the region. Companies must adapt their digital infrastructure to meet the strict reporting deadlines and avoid enforcement actions.",
-    "freshness": "8h ago",
+    "ai_summary": "Nigerian businesses face imminent compliance deadlines regarding new e-invoicing mandates and digital tax frameworks. Authorities are introducing stringent penalties to enforce digital tax adoption and enhance revenue collection across the digital economy.",
+    "freshness": "10h ago",
     "accessible": true,
     "archive_date": "2026-12-24"
   },
@@ -177,10 +177,10 @@
     "is_treaty": false,
     "is_finnish": false,
     "lens": "Digital economy taxation",
-    "region": "Other",
+    "region": "Global",
     "country_focus": "Canada",
     "importance": 4,
-    "ai_summary": "Canada has announced the repeal of its Digital Services Tax, initiating a process for compliance closure and potential refunds for affected multinational enterprises. This development alters the cross-border tax landscape and resolves ongoing trade tensions related to unilateral digital levies.",
+    "ai_summary": "Canada has enacted the repeal of its controversial Digital Services Tax, triggering procedures for refunds and compliance closure for affected multinational enterprises. This development follows international trade tensions and bilateral agreements concerning digital economy taxation.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -200,7 +200,7 @@
     "region": "EU",
     "country_focus": "Global",
     "importance": 4,
-    "ai_summary": "The European Commission has launched formal investigations into select national tax rulings to determine compliance with EU state aid rules. These inquiries focus on selective tax advantages granted to multinational corporations, potentially leading to recovery orders.",
+    "ai_summary": "The European Commission has launched formal investigations into select national tax rulings to determine compliance with EU state aid rules. These inquiries focus on selective tax advantages granted to multinational corporations, potentially violating internal market regulations.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -220,7 +220,7 @@
     "region": "EU",
     "country_focus": "Czech Republic",
     "importance": 4,
-    "ai_summary": "The European Commission has concluded that Czech support measures for the construction of two new nuclear reactors at the Dukovany power plant comply with EU state aid rules. This clearance enables the 27 trillion Korean won project to secure necessary financial backing while maintaining fair competition within the internal market.",
+    "ai_summary": "The European Commission concluded that Czech support measures for the construction of two nuclear reactors at the Dukovany power plant comply with EU state aid rules. This clearance facilitates the financing of the major energy infrastructure project.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -240,7 +240,7 @@
     "region": "EU",
     "country_focus": "Czech Republic",
     "importance": 4,
-    "ai_summary": "The European Commission has formally cleared Czech state aid designated for the development of two new nuclear reactors at Dukovany. The decision provides regulatory certainty for the massive energy infrastructure project involving international contracting partners.",
+    "ai_summary": "The European Commission formally cleared Czech state aid intended for the development of two new nuclear reactors at the Dukovany site. The decision provides regulatory certainty under EU internal market and competition rules.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -260,7 +260,7 @@
     "region": "EU",
     "country_focus": "Czech Republic",
     "importance": 4,
-    "ai_summary": "The EU Commission approved Czech state aid supporting the construction of two additional nuclear reactors at the Dukovany site. This state aid assessment ensures that public funding for the nuclear expansion does not distort competition within the European Union.",
+    "ai_summary": "The EU Commission approved Czech state aid measures supporting the construction of two new nuclear reactors at Dukovany. The decision enables the advancement of national energy policy while remaining compatible with EU state aid frameworks.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -280,7 +280,7 @@
     "region": "EU",
     "country_focus": "Czech Republic",
     "importance": 4,
-    "ai_summary": "The European Commission granted final approval for Czech state aid supporting two new reactors at the Dukovany nuclear power plant. Consequently, Korea Hydro & Nuclear Power has secured crucial financial backing for the estimated ₩27 trillion energy project.",
+    "ai_summary": "The European Commission granted final approval to Czech state aid for two Dukovany reactors, underpinning a 27 trillion won project involving Korea Hydro & Nuclear Power. The clearance secures the necessary financial backing and state support structure.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -300,9 +300,9 @@
     "region": "EU",
     "country_focus": "Czech Republic",
     "importance": 4,
-    "ai_summary": "The European Commission officially approved state aid measures implemented by the Czech Republic for the development of two Dukovany nuclear reactors. The ruling clears regulatory hurdles for international financing and construction participation.",
+    "ai_summary": "The European Union approved state aid for the construction of two nuclear reactors at the Dukovany plant in the Czech Republic. This decision ensures that the national funding mechanism aligns with EU state aid guidelines.",
     "freshness": "1d ago",
-    "accessible": true,
+    "accessible": false,
     "archive_date": "2026-12-24"
   },
   {
@@ -320,7 +320,7 @@
     "region": "EU",
     "country_focus": "Czech Republic",
     "importance": 4,
-    "ai_summary": "The European Commission has officially approved state aid measures for the construction of two new nuclear reactors in the Czech Republic. This decision clears a major regulatory hurdle under EU internal market and state aid rules to accelerate preparation works.",
+    "ai_summary": "The European Commission has granted final approval for Czech state aid supporting the construction of two new nuclear reactors. This decision clears the regulatory path for preparatory construction activities under EU competition and state aid rules.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
@@ -340,7 +340,7 @@
     "region": "EU",
     "country_focus": "Czech Republic",
     "importance": 4,
-    "ai_summary": "Final regulatory clearance has been granted by the European Union for state aid concerning two Czech nuclear reactor projects. Following this approval, construction preparations and financing frameworks are picking up considerable pace within the jurisdiction.",
+    "ai_summary": "Following final EU state aid approval, preparations for constructing two Czech nuclear reactors are accelerating. The European Commission's clearance ensures the project complies with EU state aid frameworks for energy infrastructure.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2026-12-24"
