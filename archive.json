@@ -14,7 +14,7 @@
     "region": "EU",
     "country_focus": "Global",
     "importance": 3,
-    "ai_summary": "The implementation of DAC8 imposes strict tax identification number requirements on crypto-asset service providers operating within the EU. Platforms must comply with new transparency rules starting January 1 to facilitate automatic exchange of user information across member states.",
+    "ai_summary": "The implementation of DAC8 establishes mandatory tax identification number collection for crypto-asset service providers across the European Union. Crypto users face a critical compliance deadline impacting cross-border asset reporting.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2027-01-01"
@@ -34,7 +34,7 @@
     "region": "EU",
     "country_focus": "Global",
     "importance": 2,
-    "ai_summary": "Legal analysis outlines the operational impact of the EU Anti-Tax Avoidance Directive II (ATAD II) on hybrid mismatch arrangements. Practitioners must navigate expanded rules targeting double deductions and deduction-no-inclusion outcomes involving third countries.",
+    "ai_summary": "The Anti-Tax Avoidance Directive II (ATAD II) introduces strict rules targeting hybrid mismatch arrangements involving non-EU countries. Legal analyses outline compliance burdens for multinational groups operating within member states.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2027-01-01"
@@ -54,8 +54,8 @@
     "region": "APAC",
     "country_focus": "India",
     "importance": 3,
-    "ai_summary": "India's Central Board of Direct Taxes has revised statutory reporting forms and mandatory disclosure requirements for non-residents seeking double tax avoidance agreement benefits. These updates demand enhanced transparency and detailed documentation to substantiate treaty entitlement.",
-    "freshness": "3h ago",
+    "ai_summary": "The Indian Central Board of Direct Taxes has revised reporting forms and disclosure requirements for non-residents seeking tax treaty benefits. These updates demand enhanced documentation regarding beneficial ownership and permanent establishment status.",
+    "freshness": "4h ago",
     "accessible": true,
     "archive_date": "2027-01-01"
   },
@@ -74,8 +74,8 @@
     "region": "APAC",
     "country_focus": "India",
     "importance": 3,
-    "ai_summary": "The CBDT introduced stringent compliance procedures and revised forms for non-resident taxpayers claiming tax treaty benefits in India. The updated disclosure framework aims to curb treaty abuse by enforcing stricter verification standards.",
-    "freshness": "3h ago",
+    "ai_summary": "The Indian Central Board of Direct Taxes has revised reporting forms and disclosure requirements for non-residents seeking tax treaty benefits. These updates demand enhanced documentation regarding beneficial ownership and permanent establishment status.",
+    "freshness": "5h ago",
     "accessible": true,
     "archive_date": "2027-01-01"
   },
@@ -92,9 +92,9 @@
     "is_finnish": false,
     "lens": "Digital economy taxation",
     "region": "US",
-    "country_focus": "Global",
-    "importance": 4,
-    "ai_summary": "Legal commentary highlights upcoming regulatory developments and unilateral digital services tax pressures impacting multinational enterprises. Companies face escalating compliance burdens and potential trade friction as global consensus on digital taxation remains fractured.",
+    "country_focus": "United States",
+    "importance": 3,
+    "ai_summary": "Legal commentary highlights impending international developments surrounding digital services taxation and unilateral measures. Multinational enterprises must prepare for potential compliance friction and shifting nexus rules.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2027-01-01"
@@ -114,8 +114,8 @@
     "region": "APAC",
     "country_focus": "Ghana",
     "importance": 2,
-    "ai_summary": "The Ghana Revenue Authority credits artificial intelligence and digital tax rollouts for improved compliance in cross-border trade and domestic collections. These administrative enhancements aim to capture revenue from increasingly digitized commercial activities.",
-    "freshness": "23h ago",
+    "ai_summary": "The Ghana Revenue Authority credits artificial intelligence and digital tax rollouts for improved compliance in customs and tax enforcement. The initiative forms part of broader administrative upgrades to capture digital economy transactions.",
+    "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2027-01-01"
   },
@@ -136,7 +136,7 @@
     "region": "US",
     "country_focus": "France",
     "importance": 4,
-    "ai_summary": "The Office of the United States Trade Representative launched a Section 301 investigation into France's Digital Services Tax. The probe evaluates whether the French tax unfairly targets US digital multinational enterprises.",
+    "ai_summary": "The United States Trade Representative launched a Section 301 investigation into France's digital services tax citing discrimination against U.S. digital companies. The probe could lead to retaliatory tariffs if a negotiated settlement is not reached.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2027-01-01"
@@ -155,8 +155,8 @@
     "lens": "Digital economy taxation",
     "region": "Other",
     "country_focus": "Nigeria",
-    "importance": 2,
-    "ai_summary": "Nigerian businesses face imminent implementation deadlines for new e-invoicing mandates and digital tax compliance penalties. Tax authorities are stepping up enforcement to secure digital economy revenues.",
+    "importance": 3,
+    "ai_summary": "Nigerian businesses face imminent enforcement of new digital tax measures, e-invoicing mandates, and associated penalties. Tax authorities are intensifying digital compliance requirements to broaden the non-oil tax revenue base.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2027-01-01"
@@ -176,7 +176,7 @@
     "region": "EU",
     "country_focus": "Global",
     "importance": 4,
-    "ai_summary": "The European Commission has relaxed regional state aid rules to provide economic flexibility, including specific allowances for Eastern border regions. This policy adjustment alters the permissible scope of government support within the EU internal market.",
+    "ai_summary": "The European Commission has relaxed EU state aid rules to provide greater flexibility for regional development, notably including targeted support for eastern border regions. These amendments adjust regional aid guidelines to address shifting geopolitical and economic challenges.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2027-01-01"
