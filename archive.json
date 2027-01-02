@@ -14,7 +14,7 @@
     "region": "US",
     "country_focus": "United States",
     "importance": 4,
-    "ai_summary": "The U.S. Senate is advancing the U.S.-Taiwan tax relief bill to alleviate double taxation and foster bilateral economic ties. This legislative measure establishes specific bilateral tax arrangements mirroring treaty benefits despite diplomatic complexities.",
+    "ai_summary": "Senate Finance Committee Chairman Ron Wyden has advanced legislative efforts on a U.S.-Taiwan tax agreement to alleviate double taxation and bolster bilateral economic ties. The proposed framework addresses structural cross-border tax frictions for entities operating in both jurisdictions.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2027-01-02"
@@ -34,8 +34,8 @@
     "region": "Global",
     "country_focus": "Global",
     "importance": 3,
-    "ai_summary": "Developed nations face severe criticism from civil society and developing countries for allegedly stalling negotiations on a global tax treaty targeting fossil fuel profits. The diplomatic standoff centers on the allocation of taxing rights and environmental revenue frameworks.",
-    "freshness": "1h ago",
+    "ai_summary": "Developed economies face mounting criticism from civil society and developing nations for allegedly obstructing multilateral treaty initiatives targeting fossil fuel extraction profits. The stalled negotiations highlight deep divisions regarding taxing rights over extractive industries in international forums.",
+    "freshness": "3h ago",
     "accessible": true,
     "archive_date": "2027-01-02"
   },
@@ -56,8 +56,8 @@
     "region": "APAC",
     "country_focus": "Kazakhstan",
     "importance": 3,
-    "ai_summary": "Kazakhstan is actively pursuing a bilateral double taxation agreement with Hong Kong to enhance cross-border investment and trade. The prospective treaty will address withholding tax rates and mechanisms for resolving international tax disputes.",
-    "freshness": "13h ago",
+    "ai_summary": "Kazakhstan is pursuing a bilateral double taxation agreement with Hong Kong to enhance cross-border investment and trade flows. The prospective treaty aims to provide withholding tax relief and legal certainty for corporate taxpayers operating across both jurisdictions.",
+    "freshness": "15h ago",
     "accessible": true,
     "archive_date": "2027-01-02"
   },
@@ -67,7 +67,7 @@
     "summary": "Sales Tax: Tax at deemed first sale only on difference over purchase price, no double taxation; fact finding remitted - SC CAclubindia",
     "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQNXdldVRLLXhWb0RsSjI2Vkc2NE9zcjJ1VkM1bzBGdFY0c3MyU256UGpqa2d2MHBkREs4dVRXMWd3bm9XbVpTUXFtQ25PaHkwWllmcXQ4NFNwN050OGNlbkpoYkdncUE1c3BrQ0E3elRWc0FsSGREaV80bUxPR2lOZHN4NjBwNjdGbEoxZF92ckEteVZhY3NjaUk4UnVQdUVYdDlFdWxkaldSdW8tS01OSVlSbXNNdzFjb0VISENrX2JEaWFGdnhmMUw4dGpWZDRsc1JWRkZvWFNfVGlFWkVJV3ZSUWZBbDdjdWpZZ3NxQ0hoVi1hQzhVUw?oc=5",
     "source": "CAclubindia",
-    "pub": "Sat, 02 Jan 2027 06:38:23 GMT",
+    "pub": "Sat, 02 Jan 2027 06:31:00 GMT",
     "open": true,
     "countries": [
       "India"
@@ -77,9 +77,9 @@
     "lens": "General international tax",
     "region": "APAC",
     "country_focus": "India",
-    "importance": 3,
-    "ai_summary": "The Supreme Court of India ruled that sales tax on a deemed first sale applies solely to the incremental difference over the purchase price to prevent double taxation. The judiciary remitted the underlying factual matrix back for lower court determination.",
-    "freshness": "5h ago",
+    "importance": 2,
+    "ai_summary": "The Supreme Court of India ruled that sales tax on a deemed first sale applies solely to the incremental difference over the purchase price to prevent impermissible double taxation. The matter has been remanded back for comprehensive fact-finding on commercial transactions.",
+    "freshness": "7h ago",
     "accessible": true,
     "archive_date": "2027-01-02"
   },
@@ -97,9 +97,9 @@
     "lens": "Digital economy taxation",
     "region": "Other",
     "country_focus": "Tanzania",
-    "importance": 4,
-    "ai_summary": "Tanzania successfully collected 31 billion Tanzanian shillings in digital service taxes over a six-month period from 21 non-resident digital service providers. This enforcement underscores the expanding reach of unilateral African digital taxation frameworks.",
-    "freshness": "3h ago",
+    "importance": 3,
+    "ai_summary": "Tanzania's Revenue Authority successfully collected Sh31 billion over six months from 21 non-resident digital service providers under its digital tax framework. This demonstrates the expanding enforcement and revenue-generating capacity of unilateral digital taxes across emerging African markets.",
+    "freshness": "4h ago",
     "accessible": true,
     "archive_date": "2027-01-02"
   },
@@ -115,10 +115,10 @@
     "is_treaty": false,
     "is_finnish": false,
     "lens": "Digital economy taxation",
-    "region": "Global",
+    "region": "Other",
     "country_focus": "Ghana",
     "importance": 2,
-    "ai_summary": "The Ghana Revenue Authority attributes improved tax compliance to newly implemented artificial intelligence customs enforcement and digital tax systems. These technological rollouts aim to streamline digital economy taxation and border revenue collection.",
+    "ai_summary": "The Ghana Revenue Authority has successfully integrated artificial intelligence into customs enforcement and digital tax administration to enhance compliance and revenue collection. These technological upgrades aim to streamline processes and curb leakages within the digital and cross-border trade sectors.",
     "freshness": "1d ago",
     "accessible": true,
     "archive_date": "2027-01-02"
